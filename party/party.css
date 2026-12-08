@@ -1,0 +1,72 @@
+/* 레기온 공용 페이지 — 기본 스타일은 ../style.css 를 그대로 쓰고 추가분만 */
+/* 베이지 테마: ../style.css 의 색 변수만 덮어씀 */
+:root {
+  --bg: #fffcf6;
+  --surface: #ffffff;
+  --surface-2: #f8f1e5;
+  --border: #e7dccb;
+  --border-strong: #d6c7ae;
+  --text: #2e261f;
+  --muted: #75685a;
+  --muted-2: #a29482;
+  --accent: #8f6232;
+  --accent-soft: #f5eadb;
+  --shadow: 0 1px 2px rgba(60,40,20,.05), 0 10px 26px rgba(60,40,20,.07);
+}
+.who-f input:focus { background: var(--surface); }
+/* 계정 주간 · 컨텐츠/재화 토글은 이전 미색 유지 */
+.toggle, .acct-chk { background: #fffcf6; }
+.users { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.users button {
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  font: inherit; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+}
+.users button.active { background: var(--text); border-color: var(--text); color: #fff; }
+
+.usec { margin-bottom: 28px; }
+.uhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 2px 10px; }
+.uname { font-size: 16px; font-weight: 800; }
+.ukey { font-size: 11px; color: var(--muted-2); font-weight: 600; }
+.sync { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 8px; }
+.sync.ok { color: var(--pos); background: color-mix(in srgb, var(--pos) 10%, var(--surface)); }
+.sync.old { color: #b26a00; background: #fff4e0; }
+.sync.err { color: var(--neg); background: color-mix(in srgb, var(--neg) 10%, var(--surface)); }
+.uhead .acct-chk { margin: 0 0 0 auto; }
+
+/* 회랑 칸: 자동(미터기)만 */
+table.grid col.cr { width: 40px; }
+table.grid td.cr { text-align: center; padding-left: 2px; padding-right: 2px; color: var(--muted-2); font-weight: 700; }
+table.grid td.cr.on { color: var(--pos); background: color-mix(in srgb, var(--pos) 12%, var(--surface)); }
+table.grid th.cr { text-align: center; padding-left: 2px; padding-right: 2px; }
+table.grid td.ro { color: var(--text); }
+table.grid td.ro .bn { color: var(--muted-2); font-weight: 500; }
+table.grid td.stale-v { color: var(--muted-2); }
+.demo-ban { display: block; margin-bottom: 14px; padding: 8px 12px; }
+
+/* 내 캐릭터 이름 입력 */
+.users .me-lbl { align-self: center; font-size: 14px; color: var(--muted); margin-right: 4px; }
+.users .me-lbl b { color: var(--text); }
+.who { max-width: 420px; margin: 40px auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+.who-t { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+.who-s { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+.who-f { display: flex; gap: 8px; }
+.who-f input { flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font: inherit; font-size: 14px; background: var(--surface-2); }
+.who-f input:focus { outline: 2px solid var(--accent); background: var(--surface); }
+.who-f button { border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 700; padding: 0 18px; border-radius: 8px; cursor: pointer; }
+
+/* 시련: 체크 + 단수 선택 */
+table.grid col.trial { width: 104px; }
+table.grid td.trial { white-space: nowrap; }
+.trial-sel {
+  margin-left: 6px; border: 1px solid var(--border); border-radius: 6px; padding: 3px 2px;
+  font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; background: var(--surface); color: var(--text); cursor: pointer;
+}
+table.grid th.trial { text-align: center; }
+
+/* 페이지 메뉴 (캐릭터 관리 ↔ 레기온 현황). 레기온은 키가 있는 브라우저에서만 보임 */
+.pnav { display: flex; gap: 4px; margin: 0 0 12px; flex-wrap: wrap; }
+.pnav a { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid transparent; }
+.pnav a:hover { color: var(--text); background: var(--surface); border-color: var(--border); }
+.pnav a.on { color: var(--accent); background: var(--accent-soft); border-color: var(--border); }
+.pnav a[hidden] { display: none; }
+.pnav[hidden] { display: none; }
